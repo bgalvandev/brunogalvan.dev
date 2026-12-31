@@ -232,8 +232,7 @@
       "clinicsay": "SaaS de gestión clínica. Soy responsable de facturación, agenda y migración de datos en la app React y la API en Fastify.",
       "asistira": "Mi SaaS multi-tenant para negocios de servicios: monorepo Nx con Next.js y Fastify.",
       "brunogalvan-dev": "Este sitio: Astro estático en dos idiomas, una CSP hecha de hashes y axe en ambos temas."
-    },
-    "codeOf": "Código de {name}"
+    }
   },
   "experience": {
     "label": "Experiencia",
@@ -356,8 +355,7 @@
       "demo": "Demo",
       "noDemo": "Sin demo pública"
     },
-    "read": "Leer caso",
-    "readOf": "Caso de estudio de {name}"
+    "read": "Leer caso"
   },
   "caseStudies": {
     "brunogalvan-dev": {

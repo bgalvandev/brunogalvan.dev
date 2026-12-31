@@ -127,9 +127,9 @@ test('root opens default content and language links remain explicit', async ({
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
     messages('en').hero.spoken,
   );
-  await page.getByRole('link', { name: 'Español', exact: true }).click();
+  await page.getByRole('link', { name: 'ES, Español', exact: true }).click();
   await expect(page).toHaveURL('/es/');
-  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await page.getByRole('link', { name: 'EN, English', exact: true }).click();
   await expect(page).toHaveURL('/en/');
 });
 
@@ -140,7 +140,7 @@ test('theme persists through locale navigation and reload', async ({
   await page.goto('/es/');
   await page.getByRole('button', { name: 'Modo oscuro' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await page.getByRole('link', { name: 'EN, English', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Dark mode' })).toHaveAttribute(
     'aria-pressed',
     'true',

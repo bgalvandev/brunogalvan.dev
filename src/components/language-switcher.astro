@@ -8,6 +8,9 @@ interface Props {
   slug?: string | undefined;
 }
 const { locale, route, slug } = Astro.props;
+// The visible code opens the name, so a voice command that says what the link
+// shows reaches it (WCAG 2.5.3).
+const code = (value: Locale) => value.toUpperCase();
 ---
 
 <nav aria-label={messages(locale).navigation.language} class="tabs">
@@ -18,9 +21,9 @@ const { locale, route, slug } = Astro.props;
       lang={alternative.locale}
       hreflang={alternative.locale}
       aria-current={locale === alternative.locale ? 'page' : undefined}
-      aria-label={localeNames[alternative.locale]}
+      aria-label={`${code(alternative.locale)}, ${localeNames[alternative.locale]}`}
     >
-      {alternative.locale.toUpperCase()}
+      {code(alternative.locale)}
     </a>
   ))}
 </nav>
