@@ -85,10 +85,19 @@ Examples: `fix(stack): time each diagram loop again`,
 ## Squash merge
 
 Readiness does not authorize a merge: merge only when the maintainer asked for
-it. Pass the subject and body explicitly:
+it. One kind of change has a standing yes, because a security fix that waits for
+an order keeps every other pull request red: upkeep that clears an advisory, a
+failing workflow or a stuck dependency update merges once every check passes,
+when it moves only patch and minor versions and the site keeps doing and looking
+the same. A new major version, an audit exception, a check made weaker or a
+visible change waits for the maintainer.
+
+Merge the commit that was checked and no other, and pass the subject and body
+explicitly:
 
 ```bash
-gh pr merge <n> --squash --subject "<type>[scope]: <description> (#<n>)" --body ""
+gh pr merge <n> --squash --match-head-commit <headRefOid> \
+  --subject "<type>[scope]: <description> (#<n>)" --body ""
 ```
 
 The empty `--body` is load-bearing: without it GitHub generates a body with
@@ -96,6 +105,9 @@ The empty `--body` is load-bearing: without it GitHub generates a body with
 merging account.
 
 ## After the merge
+
+A merge to `main` publishes the site: wait for the `Production` workflow of that
+commit, and call the change published only when it passes (rule 15).
 
 GitHub deletes the remote head branch on merge; the local one stays behind.
 A squash merge leaves it outside `main`'s ancestry, so `git branch -d` refuses
