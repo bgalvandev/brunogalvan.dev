@@ -25,7 +25,7 @@ test('content and locale navigation work without JavaScript', async ({
     );
     await expect(page.getByRole('link', { name: contact })).toBeVisible();
     await expect(page.locator('[data-theme-toggle]:visible')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Español', exact: true }).click();
+    await page.getByRole('link', { name: 'ES, Español', exact: true }).click();
     await expect(page).toHaveURL('/es/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(
       messages('es').hero.spoken,

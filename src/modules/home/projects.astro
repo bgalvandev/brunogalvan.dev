@@ -13,8 +13,9 @@ import { sectionNumber, sections } from './sections';
 // The statement on the left, its button and a paragraph at its foot; the
 // project cards on the right, two to a row, the third across the row below.
 // Rules run down from the eyebrow to the cards' edges and on below them. A
-// card that leads somewhere (its case study, else its code) is one link and
-// hovers; a project with no public code is plain text.
+// card that leads somewhere (its case study, else its code) is one link, named
+// by the text it shows, and hovers; a project with no public code is plain
+// text.
 interface Props {
   locale: Locale;
 }
@@ -33,13 +34,11 @@ const cards = projects.map((project, index) => {
     ? {
         href: pagePath('caseStudy', locale, project.id),
         label: caseLabels.read,
-        name: caseLabels.readOf.replace('{name}', project.name),
       }
     : project.repository
       ? {
           href: project.repository,
           label: t.code,
-          name: t.codeOf.replace('{name}', project.name),
         }
       : null;
   return {
@@ -86,11 +85,7 @@ const cards = projects.map((project, index) => {
             <li
               class:list={['project-card', { 'project-card-link': card.link }]}
             >
-              <Body
-                class="project-card-body"
-                href={card.link?.href}
-                aria-label={card.link?.name}
-              >
+              <Body class="project-card-body" href={card.link?.href}>
                 <div class="project-card-top">
                   <div class="project-card-heading">
                     <h3 class="project-card-title">{card.name}</h3>
