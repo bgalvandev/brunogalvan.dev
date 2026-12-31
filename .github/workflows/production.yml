@@ -1,0 +1,63 @@
+name: Production
+
+# Cloudflare Pages deploys every push to main on its own, outside GitHub
+# (ADR 0007), so nothing here can tell whether it did. This workflow waits for
+# the live site to serve the pushed commit and checks what only the host does.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only the newest push matters: the host may never serve the ones before it.
+concurrency:
+  group: production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # Opens, updates and closes the tracking issue.
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TRACKING_ISSUE: The live site does not serve main
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check the live site
+        run: |
+          set -o pipefail
+          node scripts/check-production.mjs --commit "$GITHUB_SHA" 2>&1 | tee check.log
+
+      - name: Open or update the tracking issue
+        if: failure()
+        run: |
+          set -euo pipefail
+          { echo "The check of the live site failed for ${GITHUB_SHA}: ${RUN_URL}"; echo; echo '```'; cat check.log; echo '```'; } > body.md
+          number="$(gh issue list --state open --search "\"$TRACKING_ISSUE\" in:title" --json number --jq '.[0].number // empty')"
+          if [[ -n "$number" ]]; then
+            gh issue comment "$number" --body-file body.md
+          else
+            gh issue create --title "$TRACKING_ISSUE" --label bug --body-file body.md
+          fi
+
+      - name: Close the tracking issue once the live site is right
+        if: success()
+        run: |
+          set -euo pipefail
+          number="$(gh issue list --state open --search "\"$TRACKING_ISSUE\" in:title" --json number --jq '.[0].number // empty')"
+          if [[ -n "$number" ]]; then
+            gh issue close "$number" --reason completed --comment "The live site serves ${GITHUB_SHA} and passes the check: ${RUN_URL}"
+          fi

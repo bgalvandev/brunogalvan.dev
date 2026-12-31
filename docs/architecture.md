@@ -31,6 +31,7 @@ src/
   styles/                    Semantic theme tokens and shared styling
 scripts/
   check-tokens.mjs           Semantic-color check over src and public
+  check-production.mjs       Check of the live site after a push to main
   e2e/                       Preview lifecycle owned by Playwright
 ```
 
@@ -116,8 +117,10 @@ one-year immutable cache for `/_astro/*`. Pages serves `404.html` with status 40
 the built `/*` headers on every preview response and asserts that no
 `securitypolicyviolation` fires on either page, the 404, both themes and the
 theme button, so the policy is exercised before a deploy, not only listed.
-After a deploy, verify the redirect, the 404 status, the CSP header and TLS on
-the real domain with the commands in the ADR. See
+The build writes its commit to `/revision.txt`, and the `Production` workflow
+waits after every push to `main` until the live site serves that commit, then
+checks the redirect, the 404 status, the headers, every page of the sitemap and
+every asset; a failure opens one issue, which the next passing check closes. See
 [ADR 0005](adr/0005-astro-foundation.md) for the framework decision.
 
 The E2E preview wrapper uses the documented experimental Astro programmatic API

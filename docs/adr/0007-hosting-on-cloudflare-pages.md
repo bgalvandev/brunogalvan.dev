@@ -55,6 +55,14 @@ curl -sI https://brunogalvan.dev/es/ | grep -i 'content-security-policy'
 curl -sI "https://brunogalvan.dev$(grep -o '/_astro/[^" ]*\.css' dist/es/index.html | head -1)" | grep -i cache-control
 ```
 
+Since 2026-12-31 the `Production` workflow runs these checks after every push to
+`main` (`scripts/check-production.mjs`). The Git integration reports nothing to
+GitHub when it stops deploying, and the last version it built keeps answering
+correctly, so the workflow first waits for `/revision.txt` to name the pushed
+commit (`CF_PAGES_COMMIT_SHA`). The alternative, building and uploading from
+GitHub Actions, would report its own failures but needs a Cloudflare token in
+the repository.
+
 Sources consulted 2026-09-13:
 
 - [Cloudflare Pages redirects](https://developers.cloudflare.com/pages/configuration/redirects/)
