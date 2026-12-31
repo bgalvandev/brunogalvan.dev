@@ -56,7 +56,7 @@ for (const { route, slug } of pages) {
       const other = locale === 'es' ? 'en' : 'es';
       await page
         .getByRole('link', {
-          name: other === 'es' ? 'Español' : 'English',
+          name: other === 'es' ? 'ES, Español' : 'EN, English',
           exact: true,
         })
         .click();
@@ -142,7 +142,7 @@ test('on a phone the pages fold into a menu that works without JavaScript', asyn
       menu.getByRole('link', { name: t.navigation.contact }),
     ).toBeVisible();
     await expect(
-      menu.getByRole('link', { name: 'English', exact: true }),
+      menu.getByRole('link', { name: 'EN, English', exact: true }),
     ).toBeVisible();
     await menu.getByRole('link', { name: t.navigation.about }).click();
     await expect(page).toHaveURL(pagePath('about', 'es'));
@@ -175,7 +175,7 @@ test('on a phone the bar is the name and three lines, and the menu holds the lan
   );
   await menu.getByRole('button', { name: t.motion.pause }).click();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'paused');
-  await expect(menu.getByRole('link', { name: 'English' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'EN, English' })).toBeVisible();
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();
