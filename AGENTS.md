@@ -84,7 +84,8 @@ and practice is the only thing forbidden without exception.
     through the `AUTO_MERGE_TOKEN` Dependabot secret so the merge runs the
     push-to-main CI, and a major update waits for a reviewed merge. Dependency
     security checks fail on high or critical advisories, and an audit service
-    failure is never reported as clean.
+    failure is never reported as clean. After a merge the `Production` workflow
+    MUST pass: until it does, the change is merged, not published.
 
 ## Decisions and skills
 

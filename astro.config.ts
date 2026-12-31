@@ -5,6 +5,7 @@ import { site } from './src/config/site';
 import { pagePath } from './src/i18n/routes';
 import { locales, defaultLocale } from './src/i18n/locales';
 import { cloudflareHeaders } from './scripts/build/cloudflare-headers.mjs';
+import { writeRevision } from './scripts/build/revision.mjs';
 
 // geist's exports map hides its font files, so they resolve by root path.
 const face = (file: string, weight: string) => ({
@@ -29,6 +30,7 @@ export default defineConfig({
       i18n: { defaultLocale, locales: { es: 'es', en: 'en' } },
     }),
     cloudflareHeaders(),
+    writeRevision(),
   ],
   // The faces ship from Vercel's `geist` package, so the build needs no
   // network and Dependabot keeps them current. Geist and Geist Mono are its
